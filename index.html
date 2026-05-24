@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 电商运营 Agent</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #020617, #0f172a, #1e293b);
+    }
+
+    .glass {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+
+<body class="text-white min-h-screen p-6">
+
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Hero -->
+    <section class="text-center py-16">
+      <div class="inline-block px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-400/20 text-cyan-300 text-sm mb-6">
+        Multi-Agent Workflow
+      </div>
+
+      <h1 class="text-5xl font-bold mb-6">
+        AI 电商运营 Agent
+      </h1>
+
+      <p class="text-slate-300 text-lg max-w-3xl mx-auto leading-8">
+        一个基于多 Agent 协同的 AI 电商运营系统，支持商品分析、营销文案生成、评论洞察与自动运营策略输出。
+      </p>
+
+      <div class="mt-10 flex justify-center gap-4 flex-wrap">
+        <button class="px-6 py-3 bg-cyan-400 text-black rounded-2xl font-bold hover:scale-105 transition">
+          开始体验
+        </button>
+
+        <button class="px-6 py-3 border border-slate-600 rounded-2xl hover:border-cyan-400 transition">
+          查看工作流
+        </button>
+      </div>
+    </section>
+
+    <!-- Agents -->
+    <section class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <div class="glass rounded-3xl p-6 hover:scale-105 transition">
+        <div class="text-5xl mb-4">🧠</div>
+        <h2 class="text-xl font-bold mb-3">商品分析 Agent</h2>
+        <p class="text-slate-300 text-sm leading-7">
+          自动提取商品卖点、用户需求与关键词。
+        </p>
+      </div>
+
+      <div class="glass rounded-3xl p-6 hover:scale-105 transition">
+        <div class="text-5xl mb-4">✍️</div>
+        <h2 class="text-xl font-bold mb-3">文案生成 Agent</h2>
+        <p class="text-slate-300 text-sm leading-7">
+          自动生成小红书、抖音、淘宝营销文案。
+        </p>
+      </div>
+
+      <div class="glass rounded-3xl p-6 hover:scale-105 transition">
+        <div class="text-5xl mb-4">📊</div>
+        <h2 class="text-xl font-bold mb-3">评论分析 Agent</h2>
+        <p class="text-slate-300 text-sm leading-7">
+          自动识别用户情绪并总结差评原因。
+        </p>
+      </div>
+
+      <div class="glass rounded-3xl p-6 hover:scale-105 transition">
+        <div class="text-5xl mb-4">🚀</div>
+        <h2 class="text-xl font-bold mb-3">运营策略 Agent</h2>
+        <p class="text-slate-300 text-sm leading-7">
+          根据销售与评论数据生成运营建议。
+        </p>
+      </div>
+
+    </section>
+
+    <!-- Main -->
+    <section class="grid lg:grid-cols-2 gap-8 mt-16">
+
+      <!-- Input -->
+      <div class="glass rounded-3xl p-8">
+        <h2 class="text-2xl font-bold mb-6">
+          上传商品链接
+        </h2>
+
+        <div class="space-y-5">
+
+          <input
+            type="text"
+            placeholder="请输入淘宝 / 京东 / 拼多多商品链接"
+            class="w-full px-5 py-4 rounded-2xl bg-slate-900 border border-slate-700 focus:outline-none focus:border-cyan-400"
+          />
+
+          <textarea
+            rows="6"
+            placeholder="输入你的运营需求..."
+            class="w-full px-5 py-4 rounded-2xl bg-slate-900 border border-slate-700 focus:outline-none focus:border-cyan-400"
+          ></textarea>
+
+          <button
+            onclick="runAgent()"
+            class="w-full py-4 bg-cyan-400 text-black rounded-2xl font-bold text-lg hover:scale-[1.02] transition"
+          >
+            启动 AI Agent 工作流
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="glass rounded-3xl p-8">
+
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-bold">AI 输出结果</h2>
+          <span class="text-green-400 text-sm">运行完成</span>
+        </div>
+
+        <div class="space-y-6">
+
+          <div>
+            <h3 class="text-cyan-300 font-bold mb-2">核心卖点</h3>
+            <p class="text-slate-300 leading-7 text-sm">
+              商品主打高颜值设计、学生党性价比与轻量化体验。
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-cyan-300 font-bold mb-2">小红书文案</h3>
+
+            <div class="bg-slate-900 border border-slate-700 rounded-2xl p-4 text-sm text-slate-300 leading-7">
+              最近发现一个超适合学生党的宝藏单品！✨<br><br>
+              颜值真的很高级，而且价格比想象中便宜很多，
+              日常通勤和拍照都非常出片！
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-cyan-300 font-bold mb-2">差评洞察</h3>
+
+            <p class="text-slate-300 text-sm leading-7">
+              用户主要反馈物流速度较慢，同时部分用户认为包装质感需要优化。
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-cyan-300 font-bold mb-2">运营建议</h3>
+
+            <ul class="list-disc pl-5 text-sm text-slate-300 space-y-2">
+              <li>优化物流发货速度</li>
+              <li>增加达人种草视频</li>
+              <li>强化学生群体营销</li>
+              <li>增加节日促销活动</li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Stats -->
+    <section class="grid md:grid-cols-3 gap-6 mt-16">
+
+      <div class="glass rounded-3xl p-6">
+        <div class="text-4xl font-bold mb-2">70%</div>
+        <p class="text-slate-300">运营效率提升</p>
+      </div>
+
+      <div class="glass rounded-3xl p-6">
+        <div class="text-4xl font-bold mb-2">5min</div>
+        <p class="text-slate-300">平均生成时间</p>
+      </div>
+
+      <div class="glass rounded-3xl p-6">
+        <div class="text-4xl font-bold mb-2">300+</div>
+        <p class="text-slate-300">日均 Agent 调用量</p>
+      </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center mt-20 pb-10 text-slate-500 text-sm">
+      Powered by GPT · RAG · Multi-Agent Workflow
+    </footer>
+
+  </div>
+
+  <script>
+    function runAgent() {
+      alert("AI Agent 工作流启动成功！");
+    }
+  </script>
+
+</body>
+</html>
